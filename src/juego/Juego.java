@@ -46,8 +46,8 @@ public class Juego extends InterfaceJuego {
 	 * del TP para mayor detalle).
 	 */
 	public void tick() {
-		entorno.dibujarImagen(fondo, 400, 300, 0, 1.4);
 		entorno.dibujarRectangulo(400, 600, 800, 300, 0, Color.green);
+		entorno.dibujarImagen(fondo, 400, 300, 0, 2.35);
 		for (int i = 0; i < arboles.length; i++) {
 			if (arboles[i] != null) {
 				arboles[i].moverse();

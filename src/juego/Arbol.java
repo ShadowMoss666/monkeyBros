@@ -19,7 +19,7 @@ public class Arbol {
 
 	public void dibujar(Entorno entorno) {
 		entorno.dibujarImagen(arbol, this.x, this.y, 0, 0.5);
-		entorno.dibujarRectangulo(x, y, 150, 10, 0, Color.ORANGE);
+		entorno.dibujarRectangulo(x, y, 150, 10, 0, Color.green);
 	}
 
 	public void moverse() {
