@@ -19,4 +19,4 @@ El jugador utiliza a un mono el cual "corre" por la pantalla evitando enemigos, 
 - Implementar la vida del mono.
 - Agregar sonidos.
 - Implementar las frutas.
--Agregar entorno.jar al repo.
+- Agregar entorno.jar al repo.
