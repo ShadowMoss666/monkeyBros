@@ -13,7 +13,7 @@ public class Obstaculo {
 	public Obstaculo(double x, double y) {
 		this.x = x;
 		this.y = y;
-		piedra = Herramientas.cargarImagen("piedra.png");
+		piedra = Herramientas.cargarImagen("resources/rock.png");
 	}
 
 	public void dibujar(Entorno entorno) {

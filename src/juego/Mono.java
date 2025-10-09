@@ -17,7 +17,7 @@ public class Mono {
 	public Mono(double x, double y) {
 		this.x = x;
 		this.y = y;
-		mono = Herramientas.cargarImagen("mono3.png");
+		mono = Herramientas.cargarImagen("resources/monkey.png");
 		this.saltando = false;
 		this.subiendo = false;
 		this.retrocediendo = false;
@@ -32,7 +32,7 @@ public class Mono {
 		if (!this.saltando) {
 			this.saltando = true;
 			this.subiendo = true;
-			this.retrocediendo=false;
+			this.retrocediendo = false;
 		}
 	}
 

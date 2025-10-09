@@ -14,12 +14,12 @@ public class Arbol {
 	public Arbol(double x, double y) {
 		this.x = x;
 		this.y = y;
-		arbol = Herramientas.cargarImagen("arbol.png");
+		arbol = Herramientas.cargarImagen("resources/jungleTree.png");
 	}
 
 	public void dibujar(Entorno entorno) {
 		entorno.dibujarImagen(arbol, this.x, this.y, 0, 0.5);
-		entorno.dibujarRectangulo(x,y,150,10,0,Color.ORANGE);
+		entorno.dibujarRectangulo(x, y, 150, 10, 0, Color.ORANGE);
 	}
 
 	public void moverse() {

@@ -21,7 +21,7 @@ public class Juego extends InterfaceJuego {
 	Juego() {
 		// Inicializa el objeto entorno
 		this.entorno = new Entorno(this, "Selva Mono Capuchino - Grupo 10 - v1", 800, 600);
-		fondo = Herramientas.cargarImagen("fondo.jpg");
+		fondo = Herramientas.cargarImagen("resources/jungleBackground.png");
 		// Inicializar lo que haga falta para el juego
 		// ...
 		mono = new Mono(100, 394);
@@ -67,20 +67,19 @@ public class Juego extends InterfaceJuego {
 				obstaculos[i].dibujar(entorno);
 			}
 		}
-		for(int i=0; i<arboles.length;i++) {
-			if(posado(mono, arboles[i])&& !mono.subiendo) {
-				mono.congelado=true;
+		for (int i = 0; i < arboles.length; i++) {
+			if (posado(mono, arboles[i]) && !mono.subiendo) {
+				mono.congelado = true;
 				break;
-			}
-			else {
-				mono.congelado=false;
+			} else {
+				mono.congelado = false;
 			}
 		}
 	}
-	public boolean posado(Mono m, Arbol a){
-		return m.x < a.x+100 && m.x> a.x-100 && m.y < a.y-30 && m.y > a.y-40;
+
+	public boolean posado(Mono m, Arbol a) {
+		return m.x < a.x + 100 && m.x > a.x - 100 && m.y < a.y - 30 && m.y > a.y - 40;
 	}
-	
 
 	@SuppressWarnings("unused")
 	public static void main(String[] args) {
