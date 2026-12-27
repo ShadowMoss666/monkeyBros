@@ -1,22 +1,35 @@
 # monkeyBros en Java
 
+Prototipo de juego side-scrolling en Java, con enfásis en programación orientada a objetos.
+
 ## Reglas del juego
 
-El jugador utiliza a un mono el cual "corre" por la pantalla evitando enemigos, los cuales puede esquivar saltando o lanzando una piedra (que tiene que volver a agarrarse), mientras avanza puede ir agarrando frutas para ir sumando puntos o recuperar vida. El juego termina al quedarse sin vidas.
+- El jugador controla a un mono que avanza por la pantalla esquivando obstáculos y enemigos (saltando con `ESPACIO` o lanzando proyectiles con `F`).
+- Al impactar enemigos o recolectar frutas se suman puntos; las frutas además recuperan vida (con tope en la vida inicial).
+- El mono cuenta con vidas limitadas y un período corto de invulnerabilidad tras recibir daño; al llegar a 0 vidas pierde.
+- El mono puede posarse temporalmente sobre las copas de los árboles.
 
 ## Aclaraciones
 
-- Este juego se nos dió como trabajo práctico para aprender a manejar objetos en java.
-- No está terminado y realmente muy baja calidad. No recuerdo si fue aprobado o no y tampoco tengo el enunciado para poder agregar mas detalle a lo que se pedía.
-- En realidad el mono no corre por la pantalla, sino que se va moviendo el fondo y enemigos de derecha a izquierda para dar la ilusión de movimiento.
+- Proyecto de cursada enfocado en POO; no se conserva el enunciado original ni el cierre formal de la entrega.
+- No hay desplazamiento libre horizontal del jugador: la sensación de avance se logra mediante scroll infinito del fondo y reciclaje de árboles, obstáculos, enemigos y frutas de derecha a izquierda.
+- Las entidades de renderizado incluyen respaldos visuales (`Color`/rectángulos) y manejo tolerante a fallos en audio para poder probar el prototipo sin todos los assets cargados.
 
-## Cambios que tengo que hacer
+## Lo que está hecho
 
-- Implementar los enemigos.
-- Implementar la piedra que se tira.
-- Poner mejores nombres.
-- Quitar las variables magicas.
-- Implementar la vida del mono.
-- Agregar sonidos.
-- Implementar las frutas.
-- Agregar entorno.jar al repo.
+- [x] Enemigos con movimiento, reciclaje y colisión con el mono.
+- [x] Piedra arrojadiza (`Proyectil`) con cooldown de disparo y colisión contra enemigos.
+- [x] Constantes centralizadas en `ConfigJuego` (eliminación de valores mágicos principales).
+- [x] Sistema de vidas, invulnerabilidad temporal, curación y pantalla de `GAME OVER` en `Mono`/`Juego`.
+- [x] Clase `Sonido` con cooldown anti-saturación para eventos de salto, lanzamiento, golpe y fruta.
+- [x] Frutas con escala ajustada, recolección y puntaje.
+
+## Lo que falta
+
+- [ ] Implementar munición limitada.
+- [ ] Incorporar los archivos `.png` y `.wav` definitivos en `resources/` y ajustar umbrales de colisión/altura del piso visual.
+- [ ] Agregar opción para reiniciar la partida tras `GAME OVER` sin cerrar la ventana.
+- [ ] Mejorar colisión entre piedra arrojada y enemigos.
+- [ ] Agregar menú inicial para configurar resolución, sonidos y dificultad.
+- [ ] Agregar la posibilidad de bajar de los árboles.
+- [ ] Mejorar las apariciones de enemigos, frutas, árboles.

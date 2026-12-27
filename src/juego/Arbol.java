@@ -1,31 +1,36 @@
 package juego;
 
-import java.awt.Color;
 import java.awt.Image;
-
 import entorno.Entorno;
 import entorno.Herramientas;
 
 public class Arbol {
-	double x;
-	double y;
-	Image arbol;
+	private double x;
+	private final double y;
+	private final Image imagen;
 
 	public Arbol(double x, double y) {
 		this.x = x;
 		this.y = y;
-		arbol = Herramientas.cargarImagen("resources/jungleTree.png");
+		this.imagen = Herramientas.cargarImagen(ConfigJuego.RUTA_ARBOL);
+	}
+
+	public double getX() {
+		return x;
+	}
+
+	public double getY() {
+		return y;
 	}
 
 	public void dibujar(Entorno entorno) {
-		entorno.dibujarImagen(arbol, this.x, this.y, 0, 0.5);
-		entorno.dibujarRectangulo(x, y, 150, 10, 0, Color.green);
+		entorno.dibujarImagen(imagen, x, y, 0, ConfigJuego.ESCALA_ARBOL);
 	}
 
 	public void moverse() {
-		this.x -= 0.5;
-		if (this.x < -150) {
-			this.x = 1000;
+		x -= ConfigJuego.VELOCIDAD_SCROLL_BASE;
+		if (x < ConfigJuego.LIMITE_IZQUIERDO_RESPAWN) {
+			x = ConfigJuego.X_RESPAWN_DERECHO;
 		}
 	}
 }
